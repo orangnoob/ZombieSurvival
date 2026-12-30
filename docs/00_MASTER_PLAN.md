@@ -682,9 +682,6 @@ ZombieSurvival/
 | 0.3.0 | Zombie AI |
 | 0.4.0 | Combat System |
 | 0.5.0 | Inventory and Loot |
-| 0.6.0 | Survival System |
-| 0.7.0 | Base Building |
-| 0.5.0 | Inventory and Loot |
 | 0.5.1 | Basic Save/Load |
 | 0.6.0 | Survival System |
 | 0.7.0 | Base Building |
