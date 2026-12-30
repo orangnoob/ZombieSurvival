@@ -684,11 +684,15 @@ ZombieSurvival/
 | 0.5.0 | Inventory and Loot |
 | 0.6.0 | Survival System |
 | 0.7.0 | Base Building |
-| 0.8.0 | Crafting and Resources |
-| 0.9.0 | NPC Survivor |
-| 0.10.0 | Multiple Maps |
-| 0.11.0 | Day/Night and Horde |
+| 0.5.0 | Inventory and Loot |
 | 0.5.1 | Basic Save/Load |
+| 0.6.0 | Survival System |
+| 0.7.0 | Base Building |
+| 0.8.0 | Crafting and Resources |
+| 0.9.0 | MVP Integration |
+| 0.10.0 | Multiple Maps |
+| 0.11.0 | NPC Survivor |
+| 0.12.0 | Day/Night and Horde |
 | 1.0.0 | Optimization and Release |
 
 Roadmap dapat berubah melalui keputusan yang tercatat di Decision Log.
