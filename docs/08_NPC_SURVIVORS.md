@@ -1,200 +1,144 @@
 # 08 — NPC SURVIVORS
 ## Zombie Survival 3D
 
-**Dokumen:** NPC Survivors Design  
-**Versi:** 1.0.0  
-**Status:** Draft  
-**Engine:** Godot 4.x  
-**Platform:** Android  
-**Genre:** Action / Survival / Sandbox  
-**Perspective:** Full 3D Side Scrolling  
-**Visual Style:** Stylized 3D  
-**Game Mode:** Single Player Offline  
-
----
-
-# 1. Tujuan
-
-Dokumen ini mendefinisikan sistem survivor NPC yang dapat ditemukan, direkrut, dikelola, dan ditugaskan untuk membantu pemain bertahan hidup.
-
-Survivor merupakan bagian penting dari pengembangan markas. Mereka dapat membantu mengumpulkan resource, membuat barang, menjaga markas, merawat karakter, dan mempertahankan markas dari serangan zombie.
-
-Cakupan:
-- Survivor concept.
-- NPC attributes.
-- Survivor recruitment.
-- Survivor management.
-- Job assignment.
-- NPC behavior.
-- Relationship and morale.
-- Needs and survival.
-- Combat and defense.
-- NPC progression.
-- Death and injury.
-- Technical architecture.
-
----
-
-# 2. Survivor Overview
-
-## 2.1 Survivor Concept
-
-Survivor merupakan manusia yang berhasil bertahan hidup setelah terjadinya zombie apocalypse.
-
-Pemain dapat menemukan survivor selama eksplorasi dan mengajak mereka bergabung dengan kelompoknya.
-
-Setiap survivor memiliki kemampuan, karakteristik, dan kebutuhan berbeda.
-
-Survivor bukan sekadar dekorasi markas. Mereka harus memiliki fungsi nyata dalam gameplay.
-
-## 2.2 Survivor Characteristics
-
-| Element | Description |
+| Informasi | Detail |
 |---|---|
-| NPC Type | Human Survivor |
-| Recruitment | Available |
-| Maximum Population | Configurable |
-| Main Location | Main Base |
-| Job Assignment | Available |
-| Combat | Available |
-| Inventory | Individual Inventory |
-| Needs | Hunger, Thirst, Fatigue |
-| Progression | Skill Development |
-| Death | Possible |
-| Multiplayer | Not Available |
+| Versi dokumen | 1.1 |
+| Status | Planned — pasca-MVP |
+| Engine | Godot 4.x |
+| Platform | Android |
 
-## 2.3 Design Principles
+## 1. Tujuan
 
-1. Setiap survivor harus memiliki fungsi yang jelas.
-2. Survivor memiliki kemampuan dan kelemahan berbeda.
-3. Pemain harus mengelola kebutuhan survivor.
-4. Jumlah survivor harus dibatasi berdasarkan kapasitas markas.
-5. Survivor harus dapat bekerja secara otomatis.
-6. Survivor tidak boleh membutuhkan terlalu banyak micro-management.
-7. Sistem NPC harus ringan untuk perangkat Android.
+Survivor adalah NPC manusia yang dapat ditemukan, direkrut, ditempatkan di markas, dan diberi pekerjaan. Sistem ini direncanakan setelah core gameplay dan save/load stabil. NPC tidak termasuk persyaratan MVP.
 
----
+## 2. Prinsip desain
 
-# 3. Survivor Attributes
+- Survivor harus memberikan fungsi gameplay yang nyata.
+- Jumlah NPC dibatasi berdasarkan performa dan kapasitas markas.
+- Otomasi mengurangi micro-management.
+- Kebutuhan survivor harus mudah dipahami.
+- Aktivitas NPC tidak boleh menghasilkan resource tanpa aturan waktu, biaya, dan batas produksi.
+- NPC dan assignment harus tersimpan konsisten.
 
-Setiap survivor memiliki atribut yang menentukan kemampuan mereka.
+## 3. Atribut survivor
 
-## 3.1 Basic Attributes
+**Kondisi**
+- Health
+- Hunger
+- Thirst
+- Fatigue
+- Infection (jika sistem infeksi aktif)
+- Morale (opsional, belum dikunci)
 
-| Attribute | Description |
-|---|---|
-| Health | Kondisi kesehatan |
-| Stamina | Kemampuan aktivitas fisik |
-| Hunger | Tingkat kelaparan |
-| Thirst | Tingkat kehausan |
-| Fatigue | Tingkat kelelahan |
-| Morale | Kondisi semangat |
-| Infection | Tingkat infeksi |
+**Skill**
+- Combat
+- Shooting
+- Melee
+- Crafting
+- Farming
+- Medical
+- Scavenging
+- Repair
+- Guarding
 
-## 3.2 Skill Attributes
+Skill dapat menggunakan rentang 1–100 untuk kemudahan balancing. Rentang ini adalah skala desain, bukan nilai yang harus langsung dipakai di UI.
 
-| Skill | Function |
-|---|---|
-| Combat | Kemampuan bertarung |
-| Shooting | Kemampuan menggunakan senjata api |
-| Melee | Kemampuan menggunakan senjata melee |
-| Crafting | Kemampuan membuat barang |
-| Farming | Kemampuan bertani |
-| Medical | Kemampuan medis |
-| Scavenging | Kemampuan mencari resource |
-| Repair | Kemampuan memperbaiki struktur |
-| Guarding | Kemampuan menjaga markas |
+## 4. Traits
 
-## 3.3 Attribute Range
+Contoh trait:
+- Strong: bonus pekerjaan fisik.
+- Fast Learner: peningkatan skill lebih cepat.
+- Doctor: bonus pekerjaan medis.
+- Engineer: bonus repair/crafting.
+- Farmer: bonus farming.
+- Scavenger: bonus pencarian resource.
+- Brave: lebih stabil saat ancaman.
+- Coward: performa turun ketika terancam.
+- Night Owl: bonus pada jadwal malam.
 
-Untuk mempermudah balancing, skill dapat menggunakan skala 1–100.
+Trait harus memiliki efek terukur dan tidak boleh hanya menjadi label kosmetik. Trait negatif harus dijelaskan kepada pemain.
 
-| Range | Classification |
-|---|---|
-| 1–20 | Very Low |
-| 21–40 | Low |
-| 41–60 | Average |
-| 61–80 | High |
-| 81–100 | Expert |
+## 5. Recruitment
 
-Nilai awal setiap survivor dapat berbeda.
+Sumber pertemuan:
+- Residential buildings
+- Hospital
+- Police station
+- Survivor camp
+- Distress signal
+- Random encounter
+- Mission/event khusus
 
-## 3.4 Survivor Traits
+Alur:
+1. Temukan survivor.
+2. Interaksi dan tampilkan kondisi/permintaan.
+3. Jalankan rescue atau syarat recruitment bila ada.
+4. Periksa kapasitas markas.
+5. Minta konfirmasi pemain.
+6. Tambahkan survivor ke roster.
+7. Spawn/transport ke markas sesuai aturan perjalanan.
 
-Survivor dapat memiliki trait khusus.
+Recruitment gagal jika kapasitas penuh; survivor tidak boleh menghilang tanpa penjelasan.
 
-Contoh:
+## 6. Job assignment
 
-| Trait | Effect |
-|---|---|
-| Strong | Bonus kemampuan fisik |
-| Fast Learner | XP skill meningkat |
-| Doctor | Bonus Medical |
-| Engineer | Bonus Repair dan Crafting |
-| Farmer | Bonus Farming |
-| Scavenger | Bonus pencarian resource |
-| Brave | Tidak mudah panik |
-| Coward | Efektivitas bertarung menurun saat terancam |
-| Night Owl | Lebih efektif bekerja malam hari |
-| Lazy | Produktivitas kerja lebih rendah |
+| Job | Fungsi | Kebutuhan |
+|---|---|---|
+| Guard | Membantu pertahanan | Pos/area guard, equipment jika diperlukan |
+| Farmer | Menghasilkan makanan | Farm, seed, waktu |
+| Crafter | Membantu produksi | Fasilitas dan material |
+| Medic | Mendukung pemulihan | Medical station dan supplies |
+| Scavenger | Menghasilkan loot/resource | Misi, waktu, risiko |
+| Repairman | Memperbaiki struktur | Material dan akses struktur |
 
-Trait harus memberikan kelebihan dan kekurangan yang seimbang.
+Produksi harus menghitung skill, durasi, kebutuhan fasilitas, dan konsumsi resource. Scavenging tidak boleh menghasilkan item langka secara gratis tanpa risiko atau batas.
 
----
+## 7. Needs dan morale
 
-# 4. Survivor Recruitment
+Hunger, thirst, dan fatigue dapat memengaruhi efisiensi kerja. Jika kebutuhan tidak terpenuhi, survivor dapat berhenti bekerja atau mengalami penalti. Morale merupakan fitur opsional; implementasikan hanya jika memiliki konsekuensi gameplay yang jelas.
 
-## 4.1 Recruitment Concept
+## 8. Combat dan keselamatan
 
-Pemain dapat menemukan survivor di berbagai lokasi eksplorasi.
+Survivor dapat membantu pertahanan setelah sistem combat NPC tersedia. Aturan:
+- NPC harus memiliki target dan jangkauan yang jelas.
+- Ammunition dan durability dikelola secara konsisten.
+- NPC tidak boleh menembak melalui obstacle.
+- State injured/dead harus ditangani secara eksplisit.
+- Jangan membuat NPC ikut combat pada map yang tidak sedang dimuat tanpa simulasi abstrak yang terdefinisi.
 
-Survivor dapat direkrut untuk bergabung dengan kelompok pemain.
+## 9. Population dan housing
 
-## 4.2 Recruitment Sources
+Kapasitas survivor dipengaruhi fasilitas living dan batas performa. Nilai maksimum belum ditentukan. Roster harus memiliki ID stabil dan tidak bergantung pada urutan node dalam scene.
 
-Survivor dapat ditemukan melalui:
+## 10. Progression
 
-- Abandoned Houses.
-- Hospitals.
-- Police Stations.
-- Supermarkets.
-- Survivor Camps.
-- Military Outposts.
-- Distress Signals.
-- Random World Events.
+Skill dapat berkembang dari pekerjaan yang dilakukan. Batas kenaikan, XP, dan trait baru belum dikunci. Hindari progression otomatis yang membuat survivor menjadi ahli semua bidang.
 
-## 4.3 Recruitment Methods
+## 11. Implementasi Godot
 
-| Method | Description |
-|---|---|
-| Rescue | Menyelamatkan survivor |
-| Random Encounter | Bertemu survivor saat eksplorasi |
-| Distress Signal | Menemukan survivor melalui sinyal darurat |
-| Special Event | Bergabung setelah menyelesaikan event |
-| Recruitment Mission | Menyelesaikan misi khusus |
+Struktur konseptual:
+- `SurvivorDefinition`: data awal/trait.
+- `SurvivorState`: kondisi runtime dan skill.
+- `SurvivorBrain`: state dan keputusan.
+- `JobDefinition`: kebutuhan dan output pekerjaan.
+- `SurvivorRoster`: daftar survivor yang direkrut.
+- `BaseJobManager`: assignment dan simulasi produksi.
 
-## 4.4 Recruitment Flow
+Gunakan Resource untuk definisi statis dan data serializable untuk state. UI mengirim assignment command; tidak mengubah skill atau resource secara langsung.
 
-```text
-Explore Location
-      |
-      v
-Find Survivor
-      |
-      v
-Interact
-      |
-      v
-Recruitment Dialogue
-      |
-      v
-Check Base Capacity
-      |
-      v
-Recruitment Decision
-      |
-      v
-Survivor Joins Group
-      |
-      v
-Assign To Main Base
+## 12. Save/load
+
+Simpan survivor ID, definition ID, health, needs, skill, trait IDs, job assignment, inventory/equipment bila digunakan, dan status. Pastikan perubahan versi data memiliki migrasi/default value.
+
+## 13. Kriteria penerimaan milestone NPC
+
+- [ ] Survivor dapat ditemukan dan direkrut.
+- [ ] Batas kapasitas diterapkan.
+- [ ] Job assignment dapat dibuat/diubah/dihapus.
+- [ ] Produksi mengonsumsi kebutuhan/material yang benar.
+- [ ] NPC tidak menghasilkan resource ganda saat reload.
+- [ ] Status survivor bertahan setelah save/load.
+- [ ] AI tidak softlock dan tidak mengganggu performa Android.
+
+**Status:** planned. Detail dialog, morale, combat NPC, death, dan angka kapasitas belum dikunci.

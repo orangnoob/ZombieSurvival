@@ -977,9 +977,9 @@ Gunakan Resource Godot atau konfigurasi terpusat.
 
 | Priority | Systems |
 |---|---|
-| P0 | Character, Camera, Movement, Combat, Zombie AI, Save/Load |
-| P1 | Inventory, Looting, Survival, Weapon, Crafting, Building |
-| P2 | NPC, Multiple Maps, Horde, Events, Progression |
+| P0 | Character, Camera, Movement, basic Combat, basic Zombie AI, basic Inventory/Loot, basic Save/Load |
+| P1 | Survival, expanded Inventory/Loot, Weapon variety, Crafting, Building MVP, Base Defense basics |
+| P2 | NPC, Multiple Maps, Horde, Events, Advanced Progression |
 
 Urutan implementasi harus mempertimbangkan dependensi antar sistem.
 
