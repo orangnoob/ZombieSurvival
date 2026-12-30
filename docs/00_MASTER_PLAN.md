@@ -108,8 +108,8 @@ Seluruh sistem berikut termasuk dalam rencana pengembangan.
 | SYS-005 | Zombie AI | Kecerdasan zombie | P0 |
 | SYS-006 | Combat | Sistem pertarungan | P0 |
 | SYS-007 | Health | Sistem kesehatan | P0 |
-| SYS-008 | Inventory | Penyimpanan item | P1 |
-| SYS-009 | Looting | Pengumpulan barang | P1 |
+| SYS-008 | Inventory | Penyimpanan item | P0 (basic MVP) |
+| SYS-009 | Looting | Pengumpulan barang | P0 (basic MVP) |
 | SYS-010 | Survival | Hunger, thirst, stamina | P1 |
 | SYS-011 | Weapon | Senjata dan amunisi | P1 |
 | SYS-012 | Crafting | Pembuatan item | P1 |
@@ -124,7 +124,7 @@ Seluruh sistem berikut termasuk dalam rencana pengembangan.
 | SYS-021 | Zombie Horde | Serangan kelompok zombie | P2 |
 | SYS-022 | Events | Random world events | P2 |
 | SYS-023 | Progression | Level dan skill | P2 |
-| SYS-024 | Save/Load | Penyimpanan permainan | P0 |
+| SYS-024 | Save/Load | Penyimpanan permainan | P0 (basic MVP) |
 | SYS-025 | Audio | Musik dan efek suara | P1 |
 | SYS-026 | Settings | Pengaturan permainan | P1 |
 
@@ -682,13 +682,14 @@ ZombieSurvival/
 | 0.3.0 | Zombie AI |
 | 0.4.0 | Combat System |
 | 0.5.0 | Inventory and Loot |
+| 0.5.1 | Basic Save/Load |
 | 0.6.0 | Survival System |
 | 0.7.0 | Base Building |
 | 0.8.0 | Crafting and Resources |
-| 0.9.0 | NPC Survivor |
+| 0.9.0 | MVP Integration |
 | 0.10.0 | Multiple Maps |
-| 0.11.0 | Day/Night and Horde |
-| 0.12.0 | Save System |
+| 0.11.0 | NPC Survivor |
+| 0.12.0 | Day/Night and Horde |
 | 1.0.0 | Optimization and Release |
 
 Roadmap dapat berubah melalui keputusan yang tercatat di Decision Log.
@@ -697,7 +698,7 @@ Roadmap dapat berubah melalui keputusan yang tercatat di Decision Log.
 
 # 21. MVP SCOPE
 
-MVP merupakan versi pertama yang benar-benar dapat dimainkan.
+MVP merupakan versi pertama yang benar-benar dapat dimainkan. Cakupannya dibatasi pada satu vertical slice; fitur NPC, banyak map, cuaca, dan horde kompleks tidak wajib.
 
 ## Required Features
 
@@ -719,7 +720,7 @@ MVP merupakan versi pertama yang benar-benar dapat dimainkan.
 - [ ] Save/Load
 - [ ] Android APK
 
-Fitur yang belum masuk MVP tidak boleh menghambat penyelesaian gameplay dasar.
+Fitur pasca-MVP tidak boleh menghambat penyelesaian gameplay dasar. Save/load dasar harus diuji bersama inventory dan state markas sejak MVP.
 
 ---
 

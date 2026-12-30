@@ -1,355 +1,149 @@
 # 04 — ZOMBIE DESIGN
 ## Zombie Survival 3D
 
-**Dokumen:** Zombie Design  
-**Versi:** 1.0.0  
-**Status:** Draft  
-**Engine:** Godot 4.x  
-**Platform:** Android  
-**Genre:** Action / Survival / Sandbox  
-**Perspective:** Full 3D Side Scrolling  
-**Visual Style:** Stylized 3D  
-
----
-
-# 1. Tujuan
-
-Dokumen ini mendefinisikan desain zombie sebagai musuh utama dalam game.
-
-Cakupan:
-- Jenis dan karakteristik zombie.
-- Atribut dan statistik.
-- Perilaku dan AI.
-- Sistem deteksi pemain.
-- Sistem serangan.
-- Sistem damage dan kematian.
-- Pergerakan dan navigasi.
-- Interaksi dengan lingkungan.
-- Zombie Horde.
-- Optimasi untuk Android.
-
-Zombie harus memberikan ancaman yang konsisten, tetapi tetap memiliki perilaku yang dapat dipahami dan dilawan pemain.
-
----
-
-# 2. Zombie Overview
-
-## 2.1 Konsep
-
-Zombie merupakan manusia terinfeksi yang menyerang survivor dan sumber kehidupan di sekitarnya.
-
-Karakteristik utama:
-- Tidak memiliki kecerdasan seperti manusia normal.
-- Bereaksi terhadap suara dan penglihatan.
-- Mengejar target yang terdeteksi.
-- Menyerang pemain dan survivor.
-- Dapat merusak struktur markas.
-- Memiliki variasi kecepatan, kekuatan, dan ketahanan.
-- Dapat berkumpul membentuk kelompok atau horde.
-
-## 2.2 Zombie Categories
-
-| Type | Role | Difficulty |
-|---|---|---|
-| Walker | Zombie standar | Easy |
-| Runner | Zombie cepat | Medium |
-| Crawler | Zombie bergerak rendah | Medium |
-| Tank | Zombie kuat dan tahan damage | Hard |
-| Screamer | Zombie pemanggil horde | Hard |
-| Spitter | Zombie serangan jarak jauh | Hard |
-| Armored | Zombie dengan perlindungan tambahan | Hard |
-| Mutant | Zombie dengan kemampuan khusus | Very Hard |
-
-Kategori tersebut merupakan rancangan awal. Jumlah dan variasinya dapat dikembangkan setelah MVP stabil.
-
----
-
-# 3. Zombie Attributes
-
-Setiap zombie memiliki atribut yang menentukan kemampuan dan perilakunya.
-
-## 3.1 Primary Attributes
-
-| Attribute | Description |
+| Informasi | Detail |
 |---|---|
-| Health | Jumlah damage yang dapat diterima |
-| Damage | Besarnya damage serangan |
-| Movement Speed | Kecepatan bergerak |
-| Attack Range | Jarak serangan |
-| Detection Range | Jarak deteksi target |
-| Hearing Range | Jarak mendengar suara |
-| Attack Cooldown | Waktu jeda serangan |
-| Defense | Pengurangan damage |
-| Stagger Resistance | Ketahanan terhadap stagger |
-| Noise Level | Suara yang dihasilkan zombie |
-
-## 3.2 Additional Attributes
-
-| Attribute | Description |
-|---|---|
-| Vision Angle | Sudut penglihatan |
-| Attack Windup | Waktu persiapan sebelum menyerang |
-| Recovery Time | Waktu pemulihan setelah serangan |
-| Knockback Resistance | Ketahanan terhadap knockback |
-| Special Ability | Kemampuan khusus |
-
-## 3.3 Attribute Rules
-
-- Setiap jenis zombie memiliki konfigurasi atribut tersendiri.
-- Statistik tidak boleh ditanam langsung pada AI logic.
-- Gunakan Resource atau konfigurasi data untuk menyimpan statistik.
-- Atribut harus dapat disesuaikan tanpa mengubah sistem AI.
-- Semua nilai awal merupakan placeholder untuk balancing.
-
----
-
-# 4. Zombie Types
-
-## 4.1 Walker
-
-**Role:** Basic Enemy
-
-Walker merupakan zombie standar yang menjadi musuh paling umum.
-
-Karakteristik:
-- Bergerak lambat.
-- Health rendah hingga menengah.
-- Damage rendah.
-- Mudah dikalahkan jika menghadapi satu zombie.
-- Berbahaya jika muncul dalam jumlah besar.
-
-Kemampuan:
-- Berjalan menuju target.
-- Mendeteksi suara.
-- Mengejar target.
-- Melakukan serangan jarak dekat.
-- Menyerang struktur.
-
-Peran gameplay:
-- Memperkenalkan mekanisme combat.
-- Memberikan tekanan saat eksplorasi.
-- Membentuk kelompok zombie dasar.
-
-## 4.2 Runner
-
-**Role:** Fast Enemy
-
-Runner merupakan zombie yang mampu mengejar pemain dengan cepat.
-
-Karakteristik:
-- Movement speed tinggi.
-- Health rendah.
-- Damage menengah.
-- Lebih sulit dihindari daripada Walker.
-
-Kemampuan:
-- Berlari mengejar target.
-- Melakukan serangan cepat.
-- Mengejar target dalam jarak tertentu.
-
-Kelemahan:
-- Lebih mudah dikalahkan dibandingkan zombie berat.
-- Memiliki ketahanan rendah.
-
-Peran gameplay:
-- Menghukum pemain yang tidak memperhatikan lingkungan.
-- Memaksa pemain menggunakan dodge dan positioning.
-
-## 4.3 Crawler
-
-**Role:** Ambush Enemy
-
-Crawler merupakan zombie yang bergerak menggunakan tangan dan kaki dengan posisi tubuh rendah.
-
-Karakteristik:
-- Ukuran visual lebih rendah.
-- Sulit terlihat dari kejauhan.
-- Movement speed rendah hingga menengah.
-- Dapat menyerang kaki karakter.
-
-Kemampuan:
-- Bergerak di bawah sebagian objek.
-- Menyerang dari posisi rendah.
-- Mengejar target dalam jarak dekat.
-
-Peran gameplay:
-- Memberikan variasi ancaman.
-- Mengganggu pemain yang terlalu fokus pada zombie berdiri.
-
-## 4.4 Tank
-
-**Role:** Heavy Enemy
-
-Tank merupakan zombie berukuran besar dengan ketahanan tinggi.
-
-Karakteristik:
-- Health sangat tinggi.
-- Damage tinggi.
-- Movement speed lambat.
-- Sulit dijatuhkan.
-- Memiliki serangan kuat.
-
-Kemampuan:
-- Heavy Attack.
-- Knockback.
-- Menghancurkan struktur tertentu.
-- Menahan sebagian efek stagger.
-
-Kelemahan:
-- Lambat.
-- Serangannya mudah dikenali.
-- Membutuhkan waktu untuk mempersiapkan serangan.
-
-Peran gameplay:
-- Menjadi ancaman utama saat pemain menghadapi kelompok zombie.
-- Menguji kualitas senjata dan pertahanan markas.
-
-## 4.5 Screamer
-
-**Role:** Horde Support
-
-Screamer merupakan zombie yang dapat menghasilkan suara keras untuk menarik zombie lain.
-
-Karakteristik:
-- Health rendah hingga menengah.
-- Damage rendah.
-- Tidak terlalu berbahaya dalam pertarungan langsung.
-- Memiliki kemampuan memanggil zombie.
-
-Kemampuan:
-- Mengeluarkan suara khusus.
-- Menarik perhatian zombie di sekitar.
-- Memicu peningkatan tekanan horde.
-
-Kelemahan:
-- Rentan terhadap serangan.
-- Kemampuannya dapat dihentikan jika dikalahkan sebelum selesai digunakan.
-
-Peran gameplay:
-- Memaksa pemain menentukan prioritas target.
-- Membuat pertarungan lebih berbahaya jika dibiarkan.
-
-## 4.6 Spitter
-
-**Role:** Ranged Enemy
-
-Spitter merupakan zombie yang dapat menyerang dari jarak jauh menggunakan cairan berbahaya.
-
-Karakteristik:
-- Health menengah.
-- Damage menengah.
-- Movement speed rendah.
-- Menyerang dari jarak tertentu.
-
-Kemampuan:
-- Menembakkan proyektil.
-- Memberikan damage area.
-- Memaksa pemain berpindah posisi.
-
-Kelemahan:
-- Lemah dalam pertarungan jarak dekat.
-- Memiliki jeda sebelum serangan.
-
-Peran gameplay:
-- Mengganggu posisi aman pemain.
-- Memaksa pemain menggunakan pergerakan dan perlindungan lingkungan.
-
-## 4.7 Armored
-
-**Role:** Defensive Enemy
-
-Armored merupakan zombie yang memiliki perlindungan tambahan pada tubuhnya.
-
-Karakteristik:
-- Defense tinggi.
-- Health menengah hingga tinggi.
-- Movement speed rendah hingga menengah.
-- Lebih sulit dikalahkan dengan serangan biasa.
-
-Kemampuan:
-- Mengurangi damage dari bagian tubuh yang terlindungi.
-- Tetap dapat menyerang seperti zombie standar.
-
-Kelemahan:
-- Bagian tubuh tertentu tidak terlindungi.
-- Gerakan relatif lambat.
-
-Peran gameplay:
-- Mendorong pemain menggunakan senjata yang sesuai.
-- Memberikan variasi strategi combat.
-
-## 4.8 Mutant
-
-**Role:** Special Enemy
-
-Mutant merupakan zombie langka dengan karakteristik khusus.
-
-Karakteristik:
-- Memiliki atribut di atas zombie normal.
-- Memiliki kemampuan khusus.
-- Memiliki pola serangan berbeda.
-- Muncul pada area atau event tertentu.
-
-Kemampuan dapat mencakup:
-- Serangan khusus.
-- Ketahanan tambahan.
-- Pergerakan tidak biasa.
-- Efek status tertentu.
-
-Detail kemampuan harus ditentukan ketika desain setiap varian Mutant dibuat.
-
-Peran gameplay:
-- Memberikan tantangan tingkat tinggi.
-- Menjadi ancaman khusus pada area tertentu.
-- Memberikan variasi encounter.
-
----
-
-# 5. Zombie AI System
-
-## 5.1 AI Overview
-
-AI zombie menggunakan sistem State Machine.
-
-Setiap zombie hanya menjalankan perilaku yang sesuai dengan state aktifnya.
-
-## 5.2 AI States
-
-| State | Description |
-|---|---|
-| Idle | Tidak melakukan aktivitas |
-| Patrol | Bergerak di area tertentu |
-| Investigate | Memeriksa sumber suara |
-| Detect | Mendeteksi target |
-| Chase | Mengejar target |
-| Attack | Menyerang target |
-| Search | Mencari target yang hilang |
-| Stagger | Terkena gangguan serangan |
-| Recover | Memulihkan diri |
-| Dead | Zombie telah mati |
-
-## 5.3 State Flow
+| Versi dokumen | 1.1 |
+| Status | Design specification — belum diimplementasikan |
+| Engine | Godot 4.x |
+| Platform | Android |
+| Perspektif | Full 3D side-scrolling |
+
+## 1. Tujuan dan batasan
+
+Dokumen ini menetapkan perilaku, variasi, atribut, AI, combat, dan optimasi zombie. Semua statistik numerik tetap berupa placeholder sampai diuji melalui prototype. Jangan membuat delapan tipe zombie sekaligus: MVP hanya membutuhkan Walker, Runner, dan satu tipe ketiga yang paling sesuai dengan kebutuhan level.
+
+## 2. Prinsip desain
+
+- Ancaman harus terbaca melalui animasi, suara, wind-up, dan jarak.
+- Setiap varian memiliki peran dan counterplay yang jelas.
+- AI dipisahkan dari data statistik dan presentasi visual.
+- Zombie tidak boleh menyerang melalui dinding atau berpindah menembus collision.
+- Jumlah AI aktif dibatasi dan diuji pada perangkat Android sasaran.
+
+## 3. Tipe zombie
+
+| Tipe | Peran | Ciri | Counterplay | Prioritas |
+|---|---|---|---|---|
+| Walker | Musuh dasar | Lambat, serangan melee | Jaga jarak atau serang saat recovery | MVP |
+| Runner | Pengejar cepat | Cepat, relatif rapuh | Dodge, kontrol jarak, serangan tepat waktu | MVP |
+| Crawler | Ancaman posisi rendah | Siluet rendah, serangan dekat | Perhatikan lantai dan gunakan serangan sesuai hitbox | Kandidat MVP |
+| Tank | Heavy enemy | Health dan stagger resistance tinggi | Hindari wind-up, serang saat recovery | Pasca-MVP |
+| Screamer | Pemanggil horde | Lemah dalam duel, memanggil bantuan | Prioritaskan sebelum scream selesai | Pasca-MVP |
+| Spitter | Ranged area denial | Proyektil dan area berbahaya | Bergerak lateral dan manfaatkan cover | Pasca-MVP |
+| Armored | Defensive enemy | Armor pada bagian tubuh tertentu | Serang titik lemah atau gunakan senjata sesuai | Pasca-MVP |
+| Mutant | Special encounter | Mekanik khusus | Ditentukan per encounter | Pasca-MVP |
+
+## 4. Data dan atribut
+
+Setiap varian menggunakan Resource konfigurasi, bukan angka yang tersebar di script.
+
+Atribut yang didukung:
+- `max_health`, `damage`, `move_speed`
+- `attack_range`, `attack_cooldown`, `attack_windup`, `recovery_time`
+- `vision_range`, `vision_angle`, `hearing_range`
+- `stagger_resistance`, `knockback_resistance`
+- `noise_profile`, `special_ability_id`
+
+Nilai awal harus diberi label placeholder dan diuji. Armor tidak boleh mengurangi damage hingga negatif; hitbox bagian tubuh hanya digunakan bila sistem tersebut benar-benar diterapkan.
+
+## 5. AI state machine
+
+State minimum:
+- `Idle`: tidak memiliki target.
+- `Patrol`: bergerak pada rute sederhana.
+- `Investigate`: menuju posisi sumber suara.
+- `Detect`: validasi target, line of sight, dan jarak.
+- `Chase`: mengejar target yang masih terdeteksi.
+- `Attack`: menjalankan wind-up, hit check, dan recovery.
+- `Search`: mencari target yang hilang di sekitar posisi terakhir.
+- `Stagger`: reaksi terkena serangan.
+- `Dead`: menghentikan AI dan mengaktifkan aturan drop/despawn.
+
+Alur umum:
 
 ```text
-Idle
-  |
-  v
-Patrol
-  |
-  v
-Investigate
-  |
-  v
-Detect
-  |
-  v
-Chase
-  |
-  v
-Attack
-  |
-  v
-Recover
-  |
-  v
-Chase / Search
+Idle/Patrol -> Investigate/Detect -> Chase -> Attack
+                                  ^         |
+                                  |         v
+                               Search <- Recover
+Any living state -> Stagger -> previous valid state
+Any state -> Dead
+```
+
+Transisi harus divalidasi agar zombie tidak berpindah state setiap frame secara tidak stabil. `Dead` bersifat terminal.
+
+## 6. Deteksi pemain
+
+**Vision**
+- Periksa jarak, sudut pandang, dan line of sight.
+- Obstacle dapat menghalangi penglihatan.
+- Jangan melakukan raycast mahal pada setiap zombie setiap frame; gunakan interval dan staggered update.
+
+**Hearing**
+- Sumber suara mengirim event berisi posisi, radius/intensitas, dan kategori.
+- Contoh sumber: tembakan, berlari, objek pecah, ledakan, alarm.
+- Intensitas suara menentukan kemungkinan investigasi, bukan otomatis mengetahui posisi pemain terkini.
+
+**Targeting**
+- Target MVP adalah pemain.
+- Survivor dan struktur menjadi target setelah sistem tersebut masuk milestone terkait.
+- Jika target hilang, zombie mencari posisi terakhir sebelum kembali ke patrol/idle.
+
+## 7. Combat dan damage
+
+- Serangan melee menggunakan hitbox aktif hanya pada jendela animasi yang ditentukan.
+- Wind-up memberi kesempatan pemain bereaksi.
+- Satu serangan tidak boleh memberikan damage berkali-kali kecuali memang dirancang.
+- Damage diproses melalui satu jalur terpusat agar armor, invulnerability window, stagger, dan death konsisten.
+- Knockback dan stagger harus dibatasi agar tidak membuat physics tidak stabil.
+- Serangan terhadap struktur menggunakan interface damage yang sama, dengan aturan material terpisah.
+
+## 8. Horde dan interaksi lingkungan
+
+Horde adalah fitur pasca-MVP. Sistem awal cukup mengirim event suara dan mengelola sejumlah zombie terbatas. Sistem horde lanjutan dapat menambahkan grup, tekanan pada pintu/barikade, dan serangan markas. Hindari membuat setiap zombie menghitung pathfinding secara independen pada frekuensi tinggi.
+
+## 9. Implementasi Godot
+
+Struktur konseptual:
+
+```text
+Zombie (CharacterBody3D)
+├── CollisionShape3D
+├── VisualRoot
+│   └── AnimationTree
+├── DetectionArea
+├── AttackArea
+├── NavigationAgent3D (jika diperlukan)
+└── Audio
+```
+
+- `ZombieData.gd`: Resource konfigurasi varian.
+- `ZombieBrain.gd`: state dan keputusan AI.
+- `ZombieHealth.gd`: health, damage, death.
+- `ZombieAttack.gd`: wind-up, hit window, cooldown.
+- `NoiseEvent`: data event suara.
+- Gunakan signals untuk memberi tahu kematian, suara, dan perubahan target.
+- Jangan membuat satu Autoload untuk setiap zombie.
+
+Nama node dan penggunaan NavigationAgent3D adalah rancangan awal; validasi terhadap layout side-scrolling dan kebutuhan navigasi sebelum implementasi.
+
+## 10. Optimasi dan pengujian
+
+- Gunakan update interval bertingkat untuk AI jauh dari pemain.
+- Nonaktifkan proses/animasi yang tidak terlihat bila aman.
+- Gunakan pooling hanya setelah profiling menunjukkan manfaat.
+- Batasi jumlah zombie aktif, raycast, dan efek partikel.
+- Uji: deteksi melalui dinding, suara dari luar jangkauan, target hilang, serangan berulang, kematian, despawn, dan performa pada perangkat kelas bawah.
+
+## 11. Kriteria selesai
+
+- [ ] Walker dapat patrol, mendeteksi, mengejar, menyerang, menerima damage, dan mati.
+- [ ] Runner memiliki kecepatan dan pola serangan berbeda.
+- [ ] Serangan memiliki wind-up dan hit window yang konsisten.
+- [ ] Zombie tidak menyerang melalui obstacle.
+- [ ] Event suara dapat mengundang investigasi.
+- [ ] AI tidak softlock pada state.
+- [ ] Performa diuji pada perangkat Android nyata.
+
+**Status:** desain. Jangan menandai fitur selesai sebelum checklist diuji.

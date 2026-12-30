@@ -1,266 +1,181 @@
 # 07 — ITEMS AND CRAFTING
 ## Zombie Survival 3D
 
-**Dokumen:** Items and Crafting Design  
-**Versi:** 1.0.0  
-**Status:** Draft  
-**Engine:** Godot 4.x  
-**Platform:** Android  
-**Genre:** Action / Survival / Sandbox  
-**Perspective:** Full 3D Side Scrolling  
-**Visual Style:** Stylized 3D  
-
----
-
-# 1. Tujuan
-
-Dokumen ini mendefinisikan sistem item, inventory, resource, equipment, senjata, looting, crafting, dan repair.
-
-Item merupakan bagian penting dari gameplay survival. Pemain harus mencari, mengumpulkan, menggunakan, dan mengelola barang untuk bertahan hidup.
-
-Cakupan:
-- Item categories.
-- Item attributes.
-- Inventory.
-- Item stacking.
-- Weight and capacity.
-- Looting.
-- Resource gathering.
-- Weapons.
-- Ammunition.
-- Equipment.
-- Consumables.
-- Crafting.
-- Crafting recipes.
-- Crafting facilities.
-- Repair system.
-- Item rarity.
-- Technical architecture.
-
----
-
-# 2. Item System Overview
-
-## 2.1 Item Concept
-
-Setiap item memiliki fungsi tertentu dalam gameplay.
-
-Item dapat digunakan untuk:
-- Bertarung.
-- Memulihkan kondisi karakter.
-- Memenuhi kebutuhan survival.
-- Membangun markas.
-- Membuat perlengkapan.
-- Memperbaiki equipment.
-- Menyimpan resource.
-- Mendukung aktivitas survivor.
-
-## 2.2 Item Categories
-
-| Category | Description |
+| Informasi | Detail |
 |---|---|
-| Weapons | Senjata |
-| Ammunition | Amunisi |
-| Tools | Peralatan |
-| Equipment | Perlengkapan karakter |
-| Food | Makanan |
-| Drinks | Minuman |
-| Medical | Peralatan medis |
-| Materials | Material konstruksi |
-| Components | Komponen crafting |
-| Resources | Sumber daya |
-| Quest Items | Item khusus |
-| Miscellaneous | Item lainnya |
+| Versi dokumen | 1.1 |
+| Status | Design specification — belum diimplementasikan |
+| Engine | Godot 4.x |
+| Platform | Android |
 
-## 2.3 Item Properties
+## 1. Ruang lingkup
 
-Setiap item dapat memiliki atribut:
+Dokumen ini mencakup definisi item, inventory, storage, loot, equipment, senjata, consumable, crafting, dan repair. MVP hanya menggunakan subset item yang diperlukan untuk menguji combat, loot, survival dasar, dan pembangunan sederhana.
 
-| Property | Description |
+## 2. Data item
+
+Setiap item memiliki data sesuai kebutuhan:
+- `id` unik dan stabil
+- `display_name`, `description`, `category`
+- `icon`, `world_scene` (opsional)
+- `max_stack`, `weight`
+- `rarity` (opsional)
+- `usable`, `droppable`, `trade_value` (opsional)
+- `use_effect_id` atau definisi efek yang tervalidasi
+
+Tidak semua item membutuhkan seluruh properti. Jangan menyimpan script executable atau path yang tidak tervalidasi dari save file.
+
+## 3. Kategori item
+
+| Kategori | Contoh |
 |---|---|
-| ID | Identitas unik item |
-| Name | Nama item |
-| Description | Deskripsi |
-| Category | Kategori |
-| Icon | Ikon UI |
-| Model | Model 3D |
-| Weight | Berat |
-| Max Stack | Maksimum jumlah tumpukan |
-| Value | Nilai item jika sistem perdagangan tersedia |
-| Rarity | Tingkat kelangkaan |
-| Usable | Dapat digunakan atau tidak |
-| Droppable | Dapat dijatuhkan atau tidak |
+| Weapons | Knife, bat, pistol |
+| Ammunition | Ammo sesuai jenis senjata |
+| Tools | Axe, wrench |
+| Equipment | Helmet, vest, backpack |
+| Food/Drinks | Canned food, bottled water |
+| Medical | Bandage, medicine |
+| Materials | Wood, stone, metal |
+| Components | Parts, electronics |
+| Quest/Special | Item event atau misi |
 
-Tidak semua item membutuhkan seluruh atribut tersebut.
+Rarity Common–Legendary dapat digunakan untuk loot, tetapi rarity tidak otomatis menentukan damage atau kualitas. Kualitas harus menjadi atribut tersendiri jika dibutuhkan.
 
----
+## 4. Inventory
 
-# 3. Item Rarity
+Inventory menggunakan slot dan batas berat.
 
-Rarity digunakan untuk membedakan kelangkaan item.
+Aturan:
+- Item hanya dapat stack jika item ID dan aturan stack kompatibel.
+- Jumlah stack tidak boleh melebihi max_stack.
+- Transfer harus atomik: item sumber dikurangi hanya jika tujuan menerima item.
+- Item tidak boleh hilang ketika inventory penuh.
+- Berat dihitung dari quantity × unit weight.
+- Backpack dapat memberi bonus kapasitas, tetapi bonus harus dihitung satu kali.
+- Split, merge, sort, drop, equip, unequip, use, dan transfer harus menjaga total quantity.
+- Item yang sedang digunakan/equipped tidak boleh diduplikasi melalui perpindahan slot.
 
-| Rarity | Description |
+## 5. Equipment dan senjata
+
+Slot yang direncanakan:
+- Head
+- Body
+- Backpack
+- Primary weapon
+- Secondary weapon
+- Melee weapon
+- Quick consumable
+
+Atribut senjata dapat mencakup:
+- damage
+- attack_speed / fire_rate
+- range
+- durability
+- weight
+- noise
+- magazine_capacity
+- reload_time
+- ammo_type
+- recoil
+
+Melee dan firearm menggunakan jalur combat masing-masing, tetapi damage masuk melalui sistem damage terpusat. Senjata api mengonsumsi amunisi dan menghasilkan noise event.
+
+## 6. Consumable dan survival item
+
+Item consumable memiliki efek yang ditentukan oleh data, misalnya memulihkan health, hunger, atau thirst. Efek harus memiliki batas maksimum dan tidak boleh diterapkan dua kali akibat double tap/input berulang. Efek status medis dan infection hanya aktif setelah sistem status terkait diimplementasikan.
+
+## 7. Loot system
+
+Sumber loot:
+- Cabinets, drawers, lockers
+- Shelves dan containers
+- Vehicles
+- Corpses
+- Supply crates
+- Ground pickups
+
+Setiap lokasi memiliki loot table berisi:
+- item_id
+- min/max quantity
+- weight/chance
+- kondisi lokasi atau rarity tier
+- aturan one-time/respawn
+
+Gunakan seeded random bila hasil harus konsisten antar reload. Container yang sudah dibuka harus menyimpan state. Inventory penuh harus menolak transfer tanpa menghapus item dari container.
+
+Alur:
+1. Interact dengan container.
+2. Buka loot UI.
+3. Tampilkan isi.
+4. Pilih item/jumlah.
+5. Validasi kapasitas dan stack.
+6. Transfer secara atomik.
+7. Simpan perubahan container dan inventory.
+
+## 8. Storage
+
+Storage markas memiliki kapasitas slot/berat dan state persisten. Storage kategori khusus (weapon locker, medical cabinet, food storage) dapat berupa filter UI; jangan membuat aturan transfer berbeda tanpa alasan desain. Item harus tetap sama ketika dipindahkan antara player inventory dan storage.
+
+## 9. Crafting
+
+Recipe memiliki:
+- recipe_id
+- output item dan quantity
+- required materials dan quantity
+- duration
+- required facility (opsional)
+- unlock requirement (opsional)
+
+Alur:
+1. Pilih recipe.
+2. Validasi unlock, fasilitas, dan bahan.
+3. Tampilkan kebutuhan dan hasil.
+4. Konfirmasi.
+5. Konsumsi bahan secara atomik.
+6. Jalankan proses crafting.
+7. Simpan progress.
+8. Berikan output tepat satu kali.
+
+Untuk MVP, crafting kompleks tidak diperlukan. Material building dapat digunakan langsung untuk menguji placement. Workbench/queue ditambahkan pada milestone crafting.
+
+## 10. Repair
+
+Repair item/weapon membutuhkan material atau repair kit sesuai recipe. Durability tidak boleh melebihi maksimum. Item yang rusak tetap dapat dipakai atau tidak berdasarkan keputusan desain khusus item.
+
+## 11. Contoh resep awal (placeholder)
+
+| Output | Material |
 |---|---|
-| Common | Sangat umum |
-| Uncommon | Tidak terlalu umum |
-| Rare | Sulit ditemukan |
-| Epic | Sangat sulit ditemukan |
-| Legendary | Sangat langka |
+| Wooden Wall | Wood |
+| Storage Box | Wood |
+| Basic Bandage | Cloth |
+| Wooden Spear | Wood + Stone |
+| Simple Door | Wood + Metal parts |
 
-Rarity dapat memengaruhi:
-- Peluang item ditemukan.
-- Kualitas equipment.
-- Nilai item.
-- Kemungkinan mendapatkan item khusus.
+Jumlah material dan durasi belum dikunci.
 
-Rarity tidak harus menentukan kekuatan item secara langsung.
+## 12. Implementasi Godot
 
----
+Gunakan Resource untuk definisi item dan recipe. Pisahkan:
+- `ItemDefinition`: data statis item.
+- `ItemStack`: item_id dan quantity.
+- `InventoryComponent`: aturan inventory.
+- `LootTable`: daftar peluang loot.
+- `LootContainer`: state container.
+- `RecipeDefinition`: resep.
+- `CraftingService`: validasi dan proses crafting.
 
-# 4. Inventory System
+UI mengirim command dan menerima hasil; UI tidak boleh memodifikasi quantity secara langsung.
 
-## 4.1 Inventory Concept
+## 13. Kriteria selesai MVP
 
-Inventory merupakan tempat penyimpanan item milik pemain.
+- [ ] Item dapat ditambahkan/dihapus tanpa duplikasi.
+- [ ] Stack, split, dan merge menjaga jumlah total.
+- [ ] Inventory penuh tidak menghilangkan loot.
+- [ ] Loot container menyimpan state.
+- [ ] Transfer storage atomik.
+- [ ] Senjata memakai data konfigurasi.
+- [ ] Item dan container bertahan setelah save/load.
+- [ ] Seluruh interaksi utama dapat digunakan dengan touchscreen.
 
-Sistem menggunakan slot-based inventory dengan batas kapasitas berat.
-
-## 4.2 Inventory Properties
-
-| Property | Description |
-|---|---|
-| Slots | Jumlah slot |
-| Current Weight | Berat item saat ini |
-| Max Weight | Kapasitas maksimum |
-| Stack Size | Jumlah item dalam satu slot |
-| Equipment Slots | Slot perlengkapan |
-
-## 4.3 Inventory Rules
-
-- Setiap item menggunakan slot.
-- Item tertentu dapat ditumpuk.
-- Item dengan kategori berbeda tidak dapat ditumpuk.
-- Item yang sama dapat ditumpuk hingga Max Stack.
-- Inventory memiliki batas berat.
-- Backpack dapat meningkatkan kapasitas.
-- Pemain tidak dapat mengambil item jika kapasitas tidak mencukupi.
-- Item dapat dipindahkan ke storage.
-
-## 4.4 Inventory Actions
-
-| Action | Description |
-|---|---|
-| Inspect | Melihat informasi item |
-| Use | Menggunakan item |
-| Equip | Memasang equipment |
-| Unequip | Melepas equipment |
-| Drop | Menjatuhkan item |
-| Split | Membagi stack |
-| Combine | Menggabungkan stack |
-| Transfer | Memindahkan item |
-| Sort | Mengurutkan inventory |
-
-## 4.5 Inventory Categories UI
-
-UI inventory dapat dibagi menjadi:
-- All.
-- Weapons.
-- Equipment.
-- Food.
-- Medical.
-- Materials.
-- Miscellaneous.
-
-## 4.6 Backpack System
-
-Backpack memberikan kapasitas tambahan.
-
-Contoh:
-
-| Backpack | Capacity Bonus |
-|---|---:|
-| Small Backpack | +10 kg |
-| Medium Backpack | +20 kg |
-| Large Backpack | +35 kg |
-| Military Backpack | +45 kg |
-
-Nilai kapasitas merupakan placeholder untuk balancing.
-
----
-
-# 5. Storage System
-
-Pemain dapat menyimpan item di fasilitas penyimpanan markas.
-
-## 5.1 Storage Types
-
-| Storage | Function |
-|---|---|
-| Wooden Box | Penyimpanan sederhana |
-| Storage Cabinet | Penyimpanan umum |
-| Weapon Locker | Penyimpanan senjata |
-| Medical Cabinet | Penyimpanan obat |
-| Food Storage | Penyimpanan makanan |
-| Warehouse Storage | Penyimpanan kapasitas besar |
-
-## 5.2 Storage Rules
-
-- Storage memiliki kapasitas sendiri.
-- Item dapat dipindahkan antara inventory dan storage.
-- Storage tidak memiliki batasan berat pemain.
-- Item tetap tersimpan setelah pemain meninggalkan markas.
-- Storage dapat memiliki kategori khusus.
-- Item tidak boleh hilang ketika map diubah atau game dimuat ulang.
-
----
-
-# 6. Looting System
-
-## 6.1 Looting Concept
-
-Looting merupakan aktivitas mencari barang di lingkungan.
-
-Pemain dapat menemukan item melalui berbagai objek dan lokasi.
-
-## 6.2 Loot Sources
-
-| Source | Possible Items |
-|---|---|
-| Cabinets | Food, Tools |
-| Drawers | Documents, Small Items |
-| Lockers | Equipment, Clothing |
-| Medical Cabinets | Medical Supplies |
-| Vehicles | Tools, Fuel, Components |
-| Supermarket Shelves | Food, Drinks |
-| Weapon Cabinets | Weapons, Ammunition |
-| Corpses | Clothing, Miscellaneous |
-| Supply Crates | Mixed Supplies |
-| Ground Items | Random Items |
-
-## 6.3 Loot Interaction
-
-Alur looting:
-
-```text
-Approach Loot Container
-        |
-        v
-Interact
-        |
-        v
-Open Loot UI
-        |
-        v
-Display Available Items
-        |
-        v
-Select Item
-        |
-        v
-Check Inventory Capacity
-        |
-        v
-Transfer Item
-        |
-        v
-Update Container
+**Status:** desain. Daftar item final, kapasitas, rarity chance, dan harga belum dikunci.
